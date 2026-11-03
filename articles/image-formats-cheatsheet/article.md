@@ -12,6 +12,10 @@
 }
 ---
 
+Note: This article has been largely written by AI. Read this excellent [AVIF vs
+JXL comparison](https://jakearchibald.com/2026/jpeg-xl-vs-avif) by Jake
+Archibald instead.
+
 > **TL;DR**
 >
 > - Best compression: AVIF and JPEG XL on par
@@ -56,6 +60,41 @@ option. Results vary by content, so measure on your own corpus.
 Compare formats at matched perceptual quality (for example SSIMULACRA2 or
 Butteraugli), not at the same quality slider value, since sliders mean different
 things per encoder.
+
+## Quality slider equivalents
+
+If your tool only has a quality slider, use this table to find the setting that
+gives a similar visual result in each format. Pick a row for the quality you
+want, then read across to the slider value for your format. These are rough
+starting points, not guarantees.
+
+- **SSIMULACRA2**: a perceptual score, 0–100, higher is better. It is the common
+  scale that lets the formats be compared.
+- **JPEG, WebP, AVIF q**: the usual 0–100 quality slider, higher is better.
+- **JXL `-d`**: distance, lower is better, 1.0 ≈ visually lossless. The `-q`
+  slider maps to it as `d = 0.1 × (100 − q)`; the equivalent `-q` is in
+  parentheses.
+
+Example: for a "High" result, use JPEG or WebP at 90, AVIF at 70–80, or JXL at
+`-d 1`. The last column is the format that usually gives the smallest file at
+that level, ignoring client support.
+
+| Target               | SSIMULACRA2 | JPEG q | WebP q | AVIF q | JXL `-d` (q) | Smallest file   |
+| -------------------- | ----------- | ------ | ------ | ------ | ------------ | --------------- |
+| Low (thumbnails)     | ~50         | 60–70  | 60–70  | 40–50  | 3–4 (60–70)  | AVIF            |
+| Medium (web default) | ~65–70      | 75–80  | 75–80  | 55–65  | 2 (80)       | AVIF, JXL close |
+| High                 | ~80         | 90     | 90     | 70–80  | 1 (90)       | JXL, AVIF close |
+| Visually lossless    | ~90         | 95+    | 95+    | 85+    | 0.3–0.5 (95) | JXL             |
+
+Choosing between AVIF and JXL by quality target:
+
+- **AVIF below ~q60**: smallest files; use AVIF.
+- **AVIF above ~q75–80**: smoothing erases texture and encoding gets expensive;
+  prefer JXL if clients support it, otherwise use AVIF with `-y 444` and 10-bit.
+- **In between**: close call, decide on client support.
+
+Calibrate on your own images: encode a sample at several settings, score with
+`ssimulacra2`, and note each encoder's value at your target score.
 
 ## LPIC's 2026 benchmark figures
 
