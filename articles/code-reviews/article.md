@@ -1,7 +1,7 @@
 ---
 {
   "devto_id": 4063281,
-  "title": "When (not) to review code",
+  "title": "How I review PRs",
   "published": false,
   "description": "",
   "tags": "",
@@ -12,48 +12,10 @@
 }
 ---
 
-* __Peer-review:__ another human other than the author reviews the code.
-* __Self-review:__ the author reviews the code before publicizing it.
-
-## When (not) to review
-
-* Don't make human reviews mandatory.
-* In a foreign codebase, awaiting codeowner review is how to be a good
-  neighbour.
-* AI-generated code must be reviewed. Self-review is sufficient if you know the
-  codebase, peer-review otherwise.
-* Self-review is enough to merge.
-* A PR can be reviewed after merge.
-* Bigger changes should be reviewed? The big change should be discussed before
-  the work is started.
-* Only don't merge - if you have a reason not to merge.
-  * The change is a one-way door.
-  * Changes that touch a lot of files. A-lot-of-files changes become hard to
-    revert when they are of such nature that subsequent work would immdiately
-    base on those files. Such changes are therefore to be considered as a
-    one-way-door.
-  * The change is significant and has not been discussed with anyone.
-  * There are multiple ways to solve the problem and you want to see what
-    somebody else thinks of the approach you chose.
-
-This way of working requires two things:
-
-* Apply judgement and caution -- don't make anyone regret the decision.
-* Trust your team mates to do good work and apply judgement.
-
-## How to review
-
-* __Only block the PR if you have a reason to block the PR__
-  * One-way-door changes that aren't in an acceptable state
-  * Leave a lot of comments but approve the PR -- let the author choose to defer
-    the changes you request to a follow-up PR.
-  * Don't leave a lot of comments. Approve the PR and make your changes
-    yourselves later. You want the author to take note of your changes, send
-    them the PR (but don't require their review 😉)
-
-## But
-
-### But what about Juniors -- they need feedback to learn the craft
-
-Yup and you can provide that feedback in a PR review even after the merge has
-happened.
+- Every comment I leave on your PR should be unambiguously clear: is it just a *suggestion* or am I *requesting a change*? 
+- I shall never block your PR. If I want changes made, I will tell you in comments but I will approve the PR already. 
+  - Why would I require you to wait for me to review the same PR a second time? I trust you to make the changes I asked for - be it in the same or in a follow up PR. 
+  - I believe the PR author should be free to address requested changes in a follow up rather than strictly in the same PR. 
+  - The only time I shall block your PR is when any problem I see with your code must be fixed in the same PR and cannot be deferred to a follow up PR. I.e. when the changes must not roll out. 
+- Instead of leaving my comments on your PR, I will tell my agent to do the change I want. 
+- I don't review your PR. We refine the implementation beforehand.
